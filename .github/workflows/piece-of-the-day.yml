@@ -39,6 +39,6 @@ jobs:
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
           subject: 'Your classical piece of the day'
-          to: nicole.huh@syncarpha.com
+          to: nicoleyhuh@gmail.com
           from: ${{ secrets.MAIL_USERNAME }}
           body: ${{ steps.results.outputs.body }}
