@@ -1,0 +1,44 @@
+name: Classical Piece of the Day
+
+on:
+  schedule:
+    # 11:00 UTC ≈ 7:00 AM Eastern (adjusts automatically isn't guaranteed across DST,
+    # so nudge this by an hour around March/November if it starts landing at 6 or 8am)
+    - cron: '0 11 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  send-piece:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run piece picker
+        run: node piece-of-the-day.js
+
+      - name: Read result
+        id: results
+        run: |
+          delimiter="RESULT_$(date +%s)_$RANDOM"
+          echo "body<<$delimiter" >> "$GITHUB_OUTPUT"
+          cat result.txt >> "$GITHUB_OUTPUT"
+          echo "" >> "$GITHUB_OUTPUT"
+          echo "$delimiter" >> "$GITHUB_OUTPUT"
+
+      - name: Send email
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: 'Your classical piece of the day'
+          to: nicole.huh@syncarpha.com
+          from: ${{ secrets.MAIL_USERNAME }}
+          body: ${{ steps.results.outputs.body }}
