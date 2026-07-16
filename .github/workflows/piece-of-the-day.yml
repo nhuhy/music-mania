@@ -41,5 +41,4 @@ jobs:
           subject: 'Your classical piece of the day'
           to: nicoleyhuh@gmail.com
           from: ${{ secrets.MAIL_USER }}
-          content_type: text/html
-          body: ${{ steps.results.outputs.body }}
+          html_body: ${{ steps.results.outputs.body }}
