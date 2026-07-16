@@ -27,7 +27,7 @@ jobs:
         run: |
           delimiter="RESULT_$(date +%s)_$RANDOM"
           echo "body<<$delimiter" >> "$GITHUB_OUTPUT"
-          cat result.txt >> "$GITHUB_OUTPUT"
+          cat result.html >> "$GITHUB_OUTPUT"
           echo "" >> "$GITHUB_OUTPUT"
           echo "$delimiter" >> "$GITHUB_OUTPUT"
 
