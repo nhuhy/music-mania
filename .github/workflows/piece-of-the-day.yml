@@ -36,9 +36,9 @@ jobs:
         with:
           server_address: smtp.gmail.com
           server_port: 465
-          username: ${{ secrets.MAIL_USERNAME }}
-          password: ${{ secrets.MAIL_PASSWORD }}
+          username: ${{ secrets.MAIL_USER }} # user
+          password: ${{ secrets.MAIL_PASSWORD }} 
           subject: 'Your classical piece of the day'
           to: nicoleyhuh@gmail.com
-          from: ${{ secrets.MAIL_USERNAME }}
+          from: ${{ secrets.MAIL_USER }}
           body: ${{ steps.results.outputs.body }}
